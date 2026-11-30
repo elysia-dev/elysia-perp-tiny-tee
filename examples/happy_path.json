@@ -1,0 +1,115 @@
+{
+  "domain": {
+    "chain_id": 31337,
+    "contract": "0x4242424242424242424242424242424242424242",
+    "genesis_hash": "0x6767676767676767676767676767676767676767676767676767676767676767"
+  },
+  "blocks": [
+    {
+      "note": "open a market",
+      "txs": [
+        {
+          "type": "SetMarket",
+          "market_id": 1,
+          "imf_bps": 1000
+        }
+      ]
+    },
+    {
+      "note": "three deposits arrive from L1",
+      "txs": [
+        {
+          "type": "Deposit",
+          "user_id": 1,
+          "amount": 100000
+        },
+        {
+          "type": "Deposit",
+          "user_id": 2,
+          "amount": 100000
+        },
+        {
+          "type": "Deposit",
+          "user_id": 3,
+          "amount": 1000
+        }
+      ]
+    },
+    {
+      "note": "a sell rests, a buy fills against it",
+      "txs": [
+        {
+          "type": "PlaceOrder",
+          "order_id": 1,
+          "user_id": 1,
+          "market_id": 1,
+          "side": "Sell",
+          "price": 50000,
+          "size": 2,
+          "tif": "Gtc"
+        },
+        {
+          "type": "PlaceOrder",
+          "order_id": 2,
+          "user_id": 2,
+          "market_id": 1,
+          "side": "Buy",
+          "price": 50000,
+          "size": 1,
+          "tif": "Ioc"
+        }
+      ]
+    },
+    {
+      "note": "user 3 cannot afford a 50,000 contract",
+      "txs": [
+        {
+          "type": "PlaceOrder",
+          "order_id": 3,
+          "user_id": 3,
+          "market_id": 1,
+          "side": "Buy",
+          "price": 50000,
+          "size": 1,
+          "tif": "Gtc"
+        }
+      ]
+    },
+    {
+      "note": "user 1 cancels what is left of its sell",
+      "txs": [
+        {
+          "type": "CancelOrder",
+          "order_id": 1,
+          "user_id": 1,
+          "market_id": 1
+        }
+      ]
+    },
+    {
+      "note": "both close at 51,000: user 2 gains what user 1 loses",
+      "txs": [
+        {
+          "type": "PlaceOrder",
+          "order_id": 4,
+          "user_id": 2,
+          "market_id": 1,
+          "side": "Sell",
+          "price": 51000,
+          "size": 1,
+          "tif": "Gtc"
+        },
+        {
+          "type": "PlaceOrder",
+          "order_id": 5,
+          "user_id": 1,
+          "market_id": 1,
+          "side": "Buy",
+          "price": 51000,
+          "size": 1,
+          "tif": "Ioc"
+        }
+      ]
+    }
+  ]
+}

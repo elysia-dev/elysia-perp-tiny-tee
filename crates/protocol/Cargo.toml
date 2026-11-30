@@ -1,0 +1,13 @@
+[package]
+name = "protocol"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "What crosses the host/enclave boundary: frames, requests, replies, and public signature recovery."
+
+[dependencies]
+stf = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }
+k256 = { workspace = true }

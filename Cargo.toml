@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["crates/stf", "crates/protocol", "crates/enclave", "crates/host"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+stf = { path = "crates/stf" }
+protocol = { path = "crates/protocol" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+hex = "0.4"
+tiny-keccak = { version = "2.0", features = ["keccak"] }
+k256 = { version = "0.13", features = ["ecdsa"] }
+rand = "0.8"

@@ -1,0 +1,12 @@
+[package]
+name = "stf"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+description = "The state transition both the host and the enclave run: state tree, witness, block execution, journal."
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+hex = { workspace = true }
+tiny-keccak = { workspace = true }
